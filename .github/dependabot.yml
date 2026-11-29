@@ -26,7 +26,7 @@ updates:
       interval: "weekly"
     ignore:
       - dependency-name: "node"  # stays on the Node 22 LTS line; move by hand together with @types/node
-        update-types: ["version-update:semver-major"]
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   # Supertext Plugin Health (plugin-health/): development dependencies only, the packages have none at runtime.
   - package-ecosystem: "npm"
     directory: "/plugin-health/typescript"
