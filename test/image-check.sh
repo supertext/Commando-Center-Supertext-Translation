@@ -12,6 +12,12 @@ ISSUER=http://127.0.0.1:8767/person
 PORT=8767 node "$(dirname "$0")/../scripts/oidc-stand-in.mjs" >/dev/null 2>&1 &
 STAND_IN=$!
 trap 'kill $STAND_IN 2>/dev/null || true' EXIT
+# Wait for the stand-in, or the sign-in check races it ("the Person Service couldn't be reached").
+for _ in $(seq 1 30); do
+  if curl -fsS "$ISSUER/.well-known/openid-configuration" >/dev/null 2>&1; then break; fi
+  sleep 1
+done
+curl -fsS "$ISSUER/.well-known/openid-configuration" >/dev/null || { echo "the OIDC stand-in did not start"; exit 1; }
 PG_URL="${PG_URL:-postgresql://postgres:postgres@127.0.0.1:5432/postgres}"
 
 start() {
