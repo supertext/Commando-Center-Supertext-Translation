@@ -198,8 +198,10 @@ page.on('console', (message) => {
 });
 const shot = async (name, opts = {}) => page.screenshot({ path: new URL(name, OUT).pathname, ...opts });
 
+await page.goto(`${BASE}/`);
+await shot('home.png', { clip: { x: 0, y: 0, width: 1360, height: 640 } });
 await page.goto(`${BASE}/login`);
-await shot('login.png', { clip: { x: 100, y: 90, width: 1160, height: 380 } });
+await shot('login.png', { clip: { x: 440, y: 150, width: 480, height: 270 } });
 await page.click('a:has-text("Sign in with Supertext")');
 await Promise.all([page.waitForURL(`${BASE}/`), page.click('button[value=ada]')]);
 
@@ -220,7 +222,7 @@ await mapTo('www.bergbahnen-muster', 'Bergbahnen Muster', true);
 await page.goto(`${BASE}/`);
 await shot('installations.png', { fullPage: true });
 await page.goto(`${BASE}/?status=outdated`);
-await shot('installations-outdated.png', { clip: { x: 0, y: 0, width: 1360, height: 520 } });
+await shot('installations-outdated.png', { clip: { x: 0, y: 0, width: 1360, height: 640 } });
 await page.goto(`${BASE}/?key=problem`);
 await shot('installations-key-problems.png', { clip: { x: 0, y: 0, width: 1360, height: 640 } });
 await page.goto(`${BASE}/?callback=problem`);
@@ -256,7 +258,7 @@ await Promise.all([page.waitForURL(/\/clients\/\d+$/), page.click('a:has-text("A
 await shot('client.png', { fullPage: true });
 
 await page.goto(`${BASE}/proxy`);
-await shot('proxy.png', { clip: { x: 0, y: 0, width: 1360, height: 520 } });
+await shot('proxy.png', { clip: { x: 0, y: 0, width: 1360, height: 640 } });
 
 // CSP reports: two invented violations, as browsers send them (Reporting API and report-uri).
 const cspReport = (body, type) => fetch(`${BASE}/api/v1/csp-report`, { method: 'POST', headers: { 'content-type': type }, body: JSON.stringify(body) });
@@ -265,7 +267,7 @@ for (let i = 0; i < 3; i++) {
 }
 await cspReport({ 'csp-report': { 'document-uri': 'https://shopify-production-d86d.up.railway.app/app', 'blocked-uri': 'inline', 'violated-directive': 'script-src-elem', disposition: 'report' } }, 'application/csp-report');
 await page.goto(`${BASE}/csp`);
-await shot('csp-reports.png', { clip: { x: 0, y: 0, width: 1360, height: 520 } });
+await shot('csp-reports.png', { clip: { x: 0, y: 0, width: 1360, height: 640 } });
 
 await browser.close();
 if (blocked.length) {

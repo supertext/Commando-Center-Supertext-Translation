@@ -66,6 +66,12 @@ header.top .tab.active { color: var(--text); background: var(--mint); font-weigh
 header.top .spacer { flex: 1; }
 header.top form { margin: 0; }
 header.top button { background: transparent; border-color: rgba(255, 255, 255, .45); color: #fff; min-height: 36px; padding: 6px 18px; }
+header.top .public-nav { display: flex; align-items: center; gap: 22px; }
+header.top .public-nav a:not(.button) { color: rgba(255, 255, 255, .8); text-decoration: none; font-size: 15px; }
+header.top .public-nav a:not(.button):hover { color: #fff; }
+header.top .login-button { min-height: 36px; padding: 6px 20px; background: var(--mint); border-color: var(--mint); color: var(--text); font-weight: 600; }
+header.top .login-button:hover { background: #fff; border-color: #fff; }
+.login .back { margin: 16px 0 0; font-size: 14px; }
 header.top button:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .7); }
 
 main { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
@@ -177,7 +183,8 @@ header.top .who { color: rgba(255, 255, 255, .85); font-size: 14px; margin-right
   header.top .brand .for { font-size: 13px; }
   header.top button { min-height: 32px; padding: 4px 14px; font-size: 13px; }
   header.top .spacer { order: 2; }
-  header.top form { order: 3; }
+  header.top form, header.top .public-nav { order: 3; }
+  header.top .login-button { min-height: 32px; padding: 4px 16px; font-size: 13px; }
   header.top .tabs { order: 4; width: 100%; }
   header.top .tab { padding: 6px 16px; }
   main { padding: 20px 16px; }
@@ -197,12 +204,14 @@ ul.keys { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .landing section { margin-bottom: 44px; }
 .landing h2 { font-size: 22px; margin: 0 0 14px; }
 .landing h3 { font-size: 16px; margin: 0 0 8px; color: var(--text); }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: center; padding: 24px 0 8px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 40px; align-items: center; padding: 24px 0 8px; }
 .hero h1 { font-size: 40px; line-height: 1.12; margin: 0 0 16px; }
 .hero .lead { font-size: 18px; line-height: 1.55; color: var(--muted); margin: 0 0 24px; max-width: 640px; }
 .eyebrow { display: inline-block; background: var(--mint); color: var(--text); font-weight: 700; font-size: 13px; padding: 4px 14px; border-radius: 999px; margin: 0 0 16px; }
-.landing .login { margin: 0; max-width: none; }
-.landing .login h2 { margin-bottom: 16px; }
+figure.sample { margin: 0; padding: 0; overflow: hidden; background: var(--text); border-color: var(--text); }
+figure.sample figcaption { padding: 12px 18px; font-size: 13px; font-weight: 600; color: var(--mint); border-bottom: 1px solid rgba(255, 255, 255, .12); }
+figure.sample pre { margin: 0; padding: 16px 18px; overflow-x: auto; font-size: 12.5px; line-height: 1.6; color: #e8f5ee; background: transparent; }
+figure.sample code { background: none; color: inherit; padding: 0; border: 0; font-size: inherit; white-space: pre; }
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 .feature { padding: 20px 22px; }
 .feature p, .cta p { margin: 0; color: var(--muted); line-height: 1.55; }
@@ -220,6 +229,7 @@ ul.keys { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .cta .button:not(.primary) { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .45); }
 @media (max-width: 900px) {
   .hero, .tracked { grid-template-columns: 1fr; }
+  header.top .public-nav a:not(.button) { display: none; }
   .hero h1 { font-size: 30px; }
   .hero .lead { font-size: 16px; }
   .tracked th { width: auto; white-space: normal; }

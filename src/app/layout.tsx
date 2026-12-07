@@ -39,6 +39,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               {user.name ?? user.email}
             </span>
           )}
+          {!signedIn && (
+            <nav className="public-nav" aria-label="Start page">
+              <a href="/#features">Features</a>
+              <a href="/#tracked">What we track</a>
+              <a href="https://integrations.supertext.com" target="_blank" rel="noopener">
+                Integrations
+              </a>
+              <Link className="button login-button" href="/login">
+                Login
+              </Link>
+            </nav>
+          )}
           {signedIn && (
             <form action={logout}>
               <button type="submit">Sign out</button>

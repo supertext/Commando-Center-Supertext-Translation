@@ -39,7 +39,9 @@ if docker image inspect commando --format '{{json .Config.Env}}' | grep -q 'COMM
 fi
 
 start
-code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:$PORT/")
+home=$(curl -fsS "http://127.0.0.1:$PORT/")
+grep -q 'href="/login"' <<< "$home" || { echo "start page has no Login link"; exit 1; }
+code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:$PORT/clients")
 [[ "$code" == "307 http://127.0.0.1:$PORT/login" ]] || { echo "expected a redirect to /login, got: $code"; exit 1; }
 login=$(curl -fsS "http://127.0.0.1:$PORT/login")
 if grep -q 'name="password"' <<< "$login"; then echo "login page still has a password field"; exit 1; fi

@@ -1,11 +1,35 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { requireAuth } from '@/lib/session';
+import { currentUser } from '@/lib/session';
+import Landing from '@/components/landing';
 import { listClients, listInstallations, listPlugins } from '@/lib/db';
 import { latestReleases, repoUrl } from '@/lib/releases';
 import { versionStatus } from '@/lib/semver';
 import { CallbackStatus, EVENT_LABEL, KeyStatus, NameVersion, PluginVersion, ago, formatDate, TestBadge } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
+
+/**
+ * `/` is the public start page for visitors and the installations list for signed-in staff.
+ * Only the start page may be indexed (the dashboard never reaches a crawler: it needs a sign-in).
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  if (await currentUser()) return {};
+  return {
+    title: 'Supertext Plugin Health: how every Supertext translation plugin is doing',
+    description:
+      'Supertext’s translation plugins for WordPress, TYPO3, Shopify, HubSpot and more than 25 other systems report their versions and API key state to Plugin Health. What it does, what the plugins send and never send, and the open-source code.',
+    robots: { index: true, follow: true },
+    alternates: { canonical: '/' },
+    openGraph: {
+      type: 'website',
+      siteName: 'Supertext',
+      title: 'Supertext Plugin Health',
+      description: 'How every Supertext translation plugin is doing: versions, API key checks and reachability, without content or personal data.',
+      url: '/',
+    },
+  };
+}
 
 type Search = Promise<Record<string, string | string[] | undefined>>;
 
@@ -14,7 +38,8 @@ function one(v: string | string[] | undefined): string {
 }
 
 export default async function InstallationsPage({ searchParams }: { searchParams: Search }) {
-  await requireAuth();
+  // Signed out: the start page, which shows no data from the database.
+  if (!(await currentUser())) return <Landing />;
   const sp = await searchParams;
   const q = one(sp.q).trim().slice(0, 200);
   const plugin = one(sp.plugin);

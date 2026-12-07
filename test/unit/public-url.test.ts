@@ -12,7 +12,7 @@ describe('public address and crawling', () => {
 
   it('lets crawlers see only the start page', () => {
     const r = robots();
-    expect(r.rules).toEqual({ userAgent: '*', allow: ['/login$'], disallow: ['/'] });
-    expect(sitemap().map((e) => e.url)).toEqual([`${publicBase()}/login`]);
+    expect(r.rules).toEqual({ userAgent: '*', allow: ['/$'], disallow: ['/'] });
+    expect(sitemap().map((e) => e.url)).toEqual([`${publicBase()}/`]);
   });
 });
