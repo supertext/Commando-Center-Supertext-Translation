@@ -4,7 +4,7 @@ import { APP_REPO, APP_VERSION, appReleaseUrl } from '@/lib/version';
 /**
  * The footer in supertext.com's layout, as on Supertext Integrations (Supertext-Integrations-Marketing,
  * web/src/components/Footer.js and lib/supertextMenu.js): logo, columns, then the social links (supertext.com's
- * "built and hosted in Switzerland" note is left out: Plugin Health runs on Railway). Instead of that site's integration columns, a Plugin Health column; Contact, Legal and Company
+ * "built and hosted in Switzerland" note is left out: Plugin Health runs on Railway). Only supertext.com's Contact, Legal and Company columns
  * in supertext.com's English wording. Update the texts when supertext.com changes them.
  */
 
@@ -65,8 +65,7 @@ function ExternalLink({ url, label }: { url: string; label: string }) {
   );
 }
 
-/** Signed in, the start page and login links are left out (`/` is the installations list then). */
-export default function Footer({ signedIn }: { signedIn: boolean }) {
+export default function Footer() {
   const release = appReleaseUrl();
   return (
     <footer className="footer">
@@ -75,28 +74,6 @@ export default function Footer({ signedIn }: { signedIn: boolean }) {
           <img src="/supertext-logo.svg" alt="Supertext" width={180} height={32} />
         </Link>
         <div className="footer-cols">
-          <div>
-            <h2>Plugin Health</h2>
-            <ul>
-              {!signedIn && (
-                <>
-                  <li>
-                    <Link href="/">What it is</Link>
-                  </li>
-                  <li>
-                    <Link href="/login">Staff login</Link>
-                  </li>
-                </>
-              )}
-              <li>
-                <ExternalLink url={APP_REPO} label="Source on GitHub" />
-              </li>
-              <li>
-                <ExternalLink url={`${APP_REPO}/blob/main/docs/DEVELOPER.md#report-protocol`} label="Report protocol" />
-              </li>
-              <li>{release ? <ExternalLink url={release} label={`Version ${APP_VERSION}`} /> : <span>Version {APP_VERSION}</span>}</li>
-            </ul>
-          </div>
           {COLUMNS.map((col) => (
             <div key={col.label}>
               <h2>{col.label}</h2>
@@ -111,6 +88,11 @@ export default function Footer({ signedIn }: { signedIn: boolean }) {
           ))}
         </div>
         <div className="footer-bottom">
+          <span className="footer-version">
+            Plugin Health{' '}
+            {release ? <ExternalLink url={release} label={`v${APP_VERSION}`} /> : <span>v{APP_VERSION}</span>} ·{' '}
+            <ExternalLink url={APP_REPO} label="GitHub" />
+          </span>
           <ul className="footer-social">
             {SOCIAL.map((s) => (
               <li key={s.label}>

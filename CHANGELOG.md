@@ -7,7 +7,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 ### Added
 
 - **Start page:** signed out, `/` is now a public start page: what Plugin Health does, a sample report, what the plugins send and never send, the open-source repository, library and protocol, and links to Supertext Integrations, its statistics and supertext.com. A header menu like supertext.com's (*Features*, *What we track*, *Integrations*, *Login*) leads to `/login`, which keeps only the staff sign-in. Signed in, `/` shows the installations as before.
-- **Footer:** every page ends with the footer of Supertext Integrations and supertext.com: Plugin Health links (start page, staff login, source, report protocol, version), supertext.com's Contact, Legal and Company columns, and Supertext's YouTube, Meetup and LinkedIn. It replaces the one-line footer.
+- **Footer:** every page ends with supertext.com's footer: a dark green gradient with the logo, supertext.com's Contact, Legal and Company columns, the dashboard's version and GitHub link, and Supertext's YouTube, Meetup and LinkedIn. It replaces the one-line footer.
 - **Search engines:** the start page may be indexed (title, description, canonical URL and Open Graph tags); `robots.txt` allows only it and `sitemap.xml` lists it. Every other page stays `noindex`.
 - **security.txt:** `/.well-known/security.txt` says where to report a vulnerability (RFC 9116).
 - **CSP reports:** `POST /api/v1/csp-report` collects what the Content-Security-Policy of our own pages blocked in browsers (only our hosts, only page paths and blocked origins, never query strings or IP addresses); the new *CSP reports* page lists the last 30 days. New table `csp_violations` (migration 008), setting `COMMANDO_CSP_SITES`.

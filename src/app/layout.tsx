@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           )}
         </header>
         <main>{children}</main>
-        <Footer signedIn={signedIn} />
+        <Footer />
       </body>
     </html>
   );
