@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import Link from 'next/link';
 import './globals.css';
 import MainNav from '@/components/main-nav';
+import Footer from '@/components/footer';
 import { currentUser } from '@/lib/session';
-import { APP_REPO, APP_VERSION, appReleaseUrl } from '@/lib/version';
 import { logout } from './actions';
 import { publicBase } from '@/lib/public-url';
 
@@ -20,7 +20,6 @@ export const viewport: Viewport = { themeColor: '#003230' };
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
   const signedIn = user !== null;
-  const release = appReleaseUrl();
   return (
     <html lang="en">
       <head>
@@ -58,20 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           )}
         </header>
         <main>{children}</main>
-        <footer className="bottom">
-          Supertext Plugin Health{' '}
-          {release ? (
-            <a className="link" href={release} target="_blank" rel="noopener">
-              v{APP_VERSION}
-            </a>
-          ) : (
-            <span>v{APP_VERSION}</span>
-          )}{' '}
-          ·{' '}
-          <a className="link" href={APP_REPO} target="_blank" rel="noopener">
-            GitHub
-          </a>
-        </footer>
+        <Footer signedIn={signedIn} />
       </body>
     </html>
   );
