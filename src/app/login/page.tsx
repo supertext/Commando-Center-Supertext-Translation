@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { isSignedIn } from '@/lib/session';
 import { sessionSecret } from '@/lib/auth';
@@ -5,6 +6,22 @@ import { oidcConfig, oidcProblem } from '@/lib/oidc';
 import { APP_REPO } from '@/lib/version';
 
 export const dynamic = 'force-dynamic';
+
+/** The only page search engines may index (robots.txt and the layout keep everything else out). */
+export const metadata: Metadata = {
+  title: 'Supertext Plugin Health: how every Supertext translation plugin is doing',
+  description:
+    'Supertext’s translation plugins for WordPress, TYPO3, Shopify, HubSpot and more than 25 other systems report their versions and API key state to Plugin Health. What it does, what the plugins send and never send, and the open-source code.',
+  robots: { index: true, follow: true },
+  alternates: { canonical: '/login' },
+  openGraph: {
+    type: 'website',
+    siteName: 'Supertext',
+    title: 'Supertext Plugin Health',
+    description: 'How every Supertext translation plugin is doing: versions, API key checks and reachability, without content or personal data.',
+    url: '/login',
+  },
+};
 
 const ERRORS: Record<string, string> = {
   denied: 'Your Supertext account isn’t allowed to use Plugin Health. Ask an administrator for access.',

@@ -5,8 +5,10 @@ import MainNav from '@/components/main-nav';
 import { currentUser } from '@/lib/session';
 import { APP_REPO, APP_VERSION, appReleaseUrl } from '@/lib/version';
 import { logout } from './actions';
+import { publicBase } from '@/lib/public-url';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(publicBase()),
   title: 'Plugin Health | Supertext',
   description: 'Which Supertext plugin and system versions each installation runs.',
   robots: { index: false, follow: false },
