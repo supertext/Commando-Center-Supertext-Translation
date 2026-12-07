@@ -3,8 +3,8 @@ import { APP_REPO, APP_VERSION, appReleaseUrl } from '@/lib/version';
 
 /**
  * The footer in supertext.com's layout, as on Supertext Integrations (Supertext-Integrations-Marketing,
- * web/src/components/Footer.js and lib/supertextMenu.js): logo, columns, then the note and the social
- * links. Instead of that site's integration columns, a Plugin Health column; Contact, Legal and Company
+ * web/src/components/Footer.js and lib/supertextMenu.js): logo, columns, then the social links (supertext.com's
+ * "built and hosted in Switzerland" note is left out: Plugin Health runs on Railway). Instead of that site's integration columns, a Plugin Health column; Contact, Legal and Company
  * in supertext.com's English wording. Update the texts when supertext.com changes them.
  */
 
@@ -43,13 +43,6 @@ const SOCIAL = [
   { label: 'Meetup', url: 'https://www.meetup.com/language-ai-meetup/' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/company/supertext-group' },
 ];
-
-const SwissFlag = () => (
-  <svg className="swiss-flag" width="14" height="14" viewBox="0 0 32 32" role="img" aria-label="Switzerland">
-    <rect width="32" height="32" rx="2" fill="#da291c" />
-    <path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff" />
-  </svg>
-);
 
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
   YouTube: (
@@ -118,9 +111,6 @@ export default function Footer({ signedIn }: { signedIn: boolean }) {
           ))}
         </div>
         <div className="footer-bottom">
-          <span className="footer-note">
-            Proudly built and hosted in Switzerland <SwissFlag />
-          </span>
           <ul className="footer-social">
             {SOCIAL.map((s) => (
               <li key={s.label}>
