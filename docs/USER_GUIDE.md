@@ -4,11 +4,11 @@ Plugin Health shows which Supertext plugin version each customer site runs, on w
 
 ## Sign in
 
-Open the dashboard and click **Sign in with Supertext**. You sign in with your Supertext account, as in Supertext's other admin tools (if you are already signed in there, you come straight back). You need the *Administrator* role in Supertext; without it, the dashboard says *Your Supertext account isn't allowed to use Plugin Health*: ask an administrator for access.
+Open the dashboard: signed out, you land on its public start page, which tells visitors what Plugin Health does, what the plugins send (and never send), and links to the source on GitHub, Supertext Integrations and supertext.com. Click **Sign in with Supertext** in the *Staff sign-in* box. You sign in with your Supertext account, as in Supertext's other admin tools (if you are already signed in there, you come straight back). You need the *Administrator* role in Supertext; without it, the dashboard says *Your Supertext account isn't allowed to use Plugin Health*: ask an administrator for access.
 
 You stay signed in for 12 hours on that browser. Your name and *Sign out* are at the top right; *Sign out* also signs you out of the Supertext login.
 
-![Login page of Plugin Health with the Sign in with Supertext button](images/login.png)
+![Start page of Plugin Health: the headline, links to Supertext Integrations and GitHub, and the Staff sign-in box with the Sign in with Supertext button](images/login.png)
 
 ## Installations
 

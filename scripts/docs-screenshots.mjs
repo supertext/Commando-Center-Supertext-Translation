@@ -199,7 +199,7 @@ page.on('console', (message) => {
 const shot = async (name, opts = {}) => page.screenshot({ path: new URL(name, OUT).pathname, ...opts });
 
 await page.goto(`${BASE}/login`);
-await shot('login.png', { clip: { x: 440, y: 60, width: 480, height: 300 } });
+await shot('login.png', { clip: { x: 100, y: 90, width: 1160, height: 380 } });
 await page.click('a:has-text("Sign in with Supertext")');
 await Promise.all([page.waitForURL(`${BASE}/`), page.click('button[value=ada]')]);
 

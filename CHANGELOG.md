@@ -6,6 +6,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Added
 
+- **Start page:** the public sign-in page is now a short start page: what Plugin Health does, what the plugins send and never send, the open-source repository, library and protocol, and links to Supertext Integrations, its statistics and supertext.com. Staff sign in from the box at the top as before.
 - **security.txt:** `/.well-known/security.txt` says where to report a vulnerability (RFC 9116).
 - **CSP reports:** `POST /api/v1/csp-report` collects what the Content-Security-Policy of our own pages blocked in browsers (only our hosts, only page paths and blocked origins, never query strings or IP addresses); the new *CSP reports* page lists the last 30 days. New table `csp_violations` (migration 008), setting `COMMANDO_CSP_SITES`.
 - **Security scan:** Semgrep in CI (weekly and on code changes); Dependabot waits 7 days before proposing a new release.
