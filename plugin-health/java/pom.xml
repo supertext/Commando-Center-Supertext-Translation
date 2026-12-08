@@ -11,7 +11,7 @@
 
   <name>Supertext Plugin Health for Java</name>
   <description>Supertext Plugin Health: version reports, API key check results and the reachability ping of Supertext plugins, for the Supertext Plugin Health dashboard.</description>
-  <url>https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health</url>
+  <url>https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health</url>
 
   <licenses>
     <license>
@@ -31,8 +31,8 @@
     </developer>
   </developers>
   <scm>
-    <url>https://github.com/Supertext/Commando-Center-Supertext-Translation</url>
-    <connection>scm:git:https://github.com/Supertext/Commando-Center-Supertext-Translation.git</connection>
+    <url>https://github.com/Supertext/PluginHealth-Supertext-Translation</url>
+    <connection>scm:git:https://github.com/Supertext/PluginHealth-Supertext-Translation.git</connection>
   </scm>
 
   <properties>

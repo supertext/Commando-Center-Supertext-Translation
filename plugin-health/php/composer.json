@@ -4,13 +4,13 @@
     "type": "library",
     "license": "MIT",
     "keywords": ["supertext", "plugin", "health", "version-report"],
-    "homepage": "https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health",
+    "homepage": "https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health",
     "authors": [
         { "name": "Supertext AG", "homepage": "https://www.supertext.com" }
     ],
     "support": {
-        "issues": "https://github.com/Supertext/Commando-Center-Supertext-Translation/issues",
-        "source": "https://github.com/Supertext/Commando-Center-Supertext-Translation"
+        "issues": "https://github.com/Supertext/PluginHealth-Supertext-Translation/issues",
+        "source": "https://github.com/Supertext/PluginHealth-Supertext-Translation"
     },
     "require": {
         "php": ">=8.1",

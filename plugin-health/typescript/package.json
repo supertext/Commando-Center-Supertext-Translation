@@ -4,13 +4,13 @@
   "description": "Supertext Plugin Health: version reports, API key check results and the reachability ping of Supertext plugins, for the Supertext Plugin Health dashboard.",
   "license": "MIT",
   "author": "Supertext AG",
-  "homepage": "https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health",
+  "homepage": "https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Supertext/Commando-Center-Supertext-Translation.git",
+    "url": "git+https://github.com/Supertext/PluginHealth-Supertext-Translation.git",
     "directory": "plugin-health/typescript"
   },
-  "bugs": "https://github.com/Supertext/Commando-Center-Supertext-Translation/issues",
+  "bugs": "https://github.com/Supertext/PluginHealth-Supertext-Translation/issues",
   "keywords": ["supertext", "plugin", "health", "version-report"],
   "type": "module",
   "main": "./dist/index.js",

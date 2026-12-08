@@ -24,8 +24,8 @@ classifiers = [
 test = ["pytest>=8", "mypy>=1.10", "ruff>=0.6"]
 
 [project.urls]
-Homepage = "https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health"
-Issues = "https://github.com/Supertext/Commando-Center-Supertext-Translation/issues"
+Homepage = "https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health"
+Issues = "https://github.com/Supertext/PluginHealth-Supertext-Translation/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

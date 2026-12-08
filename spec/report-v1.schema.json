@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Supertext/Commando-Center-Supertext-Translation/blob/main/spec/report-v1.schema.json",
+  "$id": "https://github.com/Supertext/PluginHealth-Supertext-Translation/blob/main/spec/report-v1.schema.json",
   "title": "Supertext plugin version report, v1",
   "description": "Body of POST /api/v1/report. Sent by a Supertext plugin when its settings are saved and when its own, the system's or the runtime's version changed. See docs/DEVELOPER.md → Report protocol.",
   "type": "object",

@@ -1,6 +1,6 @@
 # Supertext Plugin Health (Python)
 
-Version reports, the API key check result and the reachability ping of Supertext plugins, for the [Supertext Plugin Health dashboard](https://github.com/Supertext/Commando-Center-Supertext-Translation). No dependencies; Python 3.10+. Import package `supertext_plugin_health`, distribution `supertext-plugin-health`.
+Version reports, the API key check result and the reachability ping of Supertext plugins, for the [Supertext Plugin Health dashboard](https://github.com/Supertext/PluginHealth-Supertext-Translation). No dependencies; Python 3.10+. Import package `supertext_plugin_health`, distribution `supertext-plugin-health`.
 
 Usage, concepts and bundling: [Plugin Health README](../README.md). The behaviour follows the TypeScript reference (`../typescript/src/index.ts`) and `../spec/reporter.json`.
 

@@ -4,6 +4,10 @@ All five languages share one version. Changes not yet released go under *Unrelea
 
 ## Unreleased
 
+### Changed
+
+- Package metadata (homepage, repository, issues) points to the renamed repository https://github.com/Supertext/PluginHealth-Supertext-Translation.
+
 ## 0.4.0 — 2026-11-09
 
 ### Added
