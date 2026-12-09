@@ -1,5 +1,7 @@
 # Supertext Plugin Health
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17923/badge)](https://www.bestpractices.dev/projects/17923)
+
 Which Supertext plugin version does each customer site run, on which CMS, shop or PIM version and which PHP or Node.js version? Plugin Health collects version reports from the [Supertext translation plugins](https://github.com/Supertext) and shows them to Supertext staff:
 
 - every installation, identified by its site URL, with the plugin, system and runtime versions it last reported
@@ -23,6 +25,10 @@ The plugin side lives here too: the [Plugin Health library](plugin-health/README
 - [Developer guide](docs/DEVELOPER.md): the report protocol every plugin implements, the statistics API, architecture, tests, releasing
 
 The protocol's JSON schema and test vectors are in [`spec/`](spec/).
+
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
