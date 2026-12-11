@@ -311,7 +311,7 @@ curl -H "Authorization: Bearer $COMMANDO_STATS_TOKEN" https://pluginhealth.super
 | --- | --- |
 | `installations` | Installations (one per site and plugin) |
 | `active` | Reported in the last `active_days` (30) days |
-| `up_to_date` / `outdated` | Plugin version at or above / below the latest GitHub release; installations whose plugin has no release or an unreadable version count in neither |
+| `up_to_date` / `outdated` | Plugin version at or above / below the latest GitHub release. Dev builds from a branch (`dev-main`, `1.4.x-dev`, `1.4.0-dev`, as the demos run) count as up to date. Installations whose plugin has no release, or whose version can't be read, count in neither |
 | `api_key_problem` | Latest automatic key check not `ok` |
 | `unreachable` | Latest callback ping not `reachable` |
 | `with_client` | Mapped to a client in the dashboard |

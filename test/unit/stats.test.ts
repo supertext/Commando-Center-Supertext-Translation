@@ -68,6 +68,17 @@ describe('computeStats', () => {
     expect(s.plugins[1]).toMatchObject({ latest_release: null, up_to_date: 0, outdated: 0, system_versions: [{ value: 'TYPO3', installations: 1 }], runtimes: [{ value: null, installations: 1 }] });
   });
 
+  it('counts dev builds as up to date once the plugin has a release', () => {
+    const d = computeStats(
+      [row({ plugin_version: 'dev-main' }), row({ plugin_version: '1.4.x-dev' }), row({ plugin_version: '0.4.0' }), row({ plugin: 'Typo3-Supertext-Translation', plugin_version: 'dev-main' })],
+      latest,
+      false,
+      now,
+    );
+    expect(d.plugins[0]).toMatchObject({ installations: 3, up_to_date: 2, outdated: 1 });
+    expect(d.plugins[1]).toMatchObject({ latest_release: null, up_to_date: 0, outdated: 0 });
+  });
+
   it('sums the totals and identifies no site or client', () => {
     expect(s.totals).toMatchObject({ installations: 4, active: 3, up_to_date: 2, outdated: 1, api_key_problem: 1, unreachable: 1, with_client: 1, plugins: 2 });
     expect(s.totals.extensions).toEqual({ reported: 0, installed: null, active: null, by_type: [] });

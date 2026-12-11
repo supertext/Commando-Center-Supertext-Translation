@@ -23,6 +23,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Fixed
 
+- **Statistics API:** dev builds from a branch (`dev-main`, `1.4.x-dev`, `1.4.0-dev`, e.g. the Craft CMS and Neos demos) now count as up to date instead of in neither `up_to_date` nor `outdated`, so a plugin whose installations all run such builds no longer shows 0 up to date. The dashboard still marks them *no release*.
 - The WPML plugin (`supertext-wordpress-wpml`) showed *no release*: its releases are now read from its repository, `Wordpress-WPML-Supertext-Translation`.
 
 ### Changed

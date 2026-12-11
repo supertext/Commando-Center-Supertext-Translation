@@ -47,3 +47,13 @@ export function versionStatus(installed: string | null, latest: string | null): 
   if (c === null) return 'unknown';
   return c === 0 ? 'current' : c < 0 ? 'outdated' : 'ahead';
 }
+
+/**
+ * A build from a branch rather than a release: Composer's `dev-main` and `1.4.x-dev`, `1.4.0-dev`, `main`, `master`.
+ * Such a build is at least as new as the latest release, so the statistics count it as up to date.
+ */
+export function isDevBuild(v: string | null | undefined): boolean {
+  if (!v) return false;
+  const s = v.trim().toLowerCase();
+  return /^dev-/.test(s) || /[.-]dev$/.test(s) || s === 'main' || s === 'master';
+}

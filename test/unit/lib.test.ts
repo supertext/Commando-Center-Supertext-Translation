@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { compareVersions, versionStatus } from '../../src/lib/semver';
+import { compareVersions, isDevBuild, versionStatus } from '../../src/lib/semver';
 import { createSession, readSession, verifySession } from '../../src/lib/auth';
 import { RateLimiter, clientIp } from '../../src/lib/rate-limit';
 import { databaseUrls } from '../../src/lib/db-url.mjs';
@@ -138,5 +138,12 @@ describe('repoUrl', () => {
     expect(repoUrl('supertext-wordpress-polylang')).toBe('https://github.com/supertext/Wordpress-Polylang-Supertext-Translation');
     expect(repoUrl('supertext-wordpress-wpml')).toBe('https://github.com/supertext/Wordpress-WPML-Supertext-Translation');
     expect(releaseUrl('supertext-wordpress-polylang', '0.14.0')).toBe('https://github.com/supertext/Wordpress-Polylang-Supertext-Translation/releases/tag/v0.14.0');
+  });
+});
+
+describe('isDevBuild', () => {
+  it('recognizes builds from a branch', () => {
+    for (const v of ['dev-main', 'dev-feature/x', '1.4.x-dev', '1.4.0-dev', '0.1.0-dev', 'main', 'master']) expect(isDevBuild(v)).toBe(true);
+    for (const v of ['1.4.0', 'v1.4.0', '1.4.0-beta.1', 'developer', null, '']) expect(isDevBuild(v)).toBe(false);
   });
 });

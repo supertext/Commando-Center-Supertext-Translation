@@ -2,7 +2,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import type { Sql } from 'postgres';
 import { db } from './db';
 import type { Extension, LanguageMapping } from './report';
-import { versionStatus } from './semver';
+import { isDevBuild, versionStatus } from './semver';
 
 /**
  * Statistics API (GET /api/v1/stats): totals only, never site URLs, client names or notes.
@@ -215,7 +215,8 @@ function join(name: string | null, version: string | null): string | null {
 }
 
 function totals(rows: StatsRow[], latest: string | null, since: number): Totals {
-  const status = rows.map((r) => versionStatus(r.plugin_version, latest));
+  // A dev build (from main, e.g. the demos) counts as up to date once the plugin has a release.
+  const status = rows.map((r) => (latest && isDevBuild(r.plugin_version) ? 'current' : versionStatus(r.plugin_version, latest)));
   return {
     installations: rows.length,
     active: rows.filter((r) => new Date(r.last_seen).getTime() >= since).length,
