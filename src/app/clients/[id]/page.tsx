@@ -65,7 +65,7 @@ export default async function ClientPage({
                     </Link>{' '}
                     <TestBadge local={i.local} test_override={i.test_override} />
                   </td>
-                  <td>{i.plugin.replace(/-Supertext-Translation$/, '')}</td>
+                  <td title={i.plugin}>{i.plugin.replace(/-Supertext-Translation$/, '')}</td>
                   <td>
                     <PluginVersion plugin={i.plugin} version={i.plugin_version} latest={latest.get(i.plugin) ?? null} />
                   </td>

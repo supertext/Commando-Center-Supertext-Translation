@@ -22,7 +22,7 @@ The start page lists every installation that has reported: one row per site URL 
 | --- | --- |
 | **Site** | The site's URL as the plugin reported it. It identifies the installation; click it for details |
 | **Client** | The Supertext customer it is mapped to (by hand, see below) |
-| **Plugin** | Which Supertext plugin; links to its GitHub repository |
+| **Plugin** | Which Supertext plugin, shortened (`CraftCms` for `CraftCms-Supertext-Translation`; hover for the full name); links to its GitHub repository. The installation page shows the full name as **Plugin / slug**: the name the plugin reports and the statistics API uses (`plugin`) |
 | **Plugin version** | The installed version, linked to its release notes, with a status: **latest**, **X.Y.Z available** (an update exists), **newer than release** (a development build) or **no release** (no published release found) |
 | **API key** | The result of the plugin's latest automatic key check (hover for the time and details), see below |
 | **Reachable** | Whether the dashboard reached the plugin from the internet with its last ping, see below |

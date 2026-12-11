@@ -28,6 +28,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Changed
 
+- The installation page labels the plugin's full name **Plugin / slug** (the name used in reports and the statistics API); the lists show the full name on hover.
 - **Repository renamed** to https://github.com/Supertext/PluginHealth-Supertext-Translation (was `Commando-Center-Supertext-Translation`): links in the dashboard, the docs, `security.txt` and the Plugin Health library's package metadata point to the new name.
 - The latest release of each plugin is looked up on GitHub once a day instead of once an hour (a redeploy clears the cache).
 - The WordPress plugin's release and repository links point to its renamed repository, `Wordpress-Polylang-Supertext-Translation`.

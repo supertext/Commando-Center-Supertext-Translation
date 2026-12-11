@@ -173,7 +173,7 @@ export default async function InstallationsPage({ searchParams }: { searchParams
                     )}
                   </td>
                   <td>
-                    <a className="link" href={repoUrl(i.plugin)} target="_blank" rel="noopener">
+                    <a className="link" href={repoUrl(i.plugin)} target="_blank" rel="noopener" title={i.plugin}>
                       {i.plugin.replace(/-Supertext-Translation$/, '')}
                     </a>
                   </td>

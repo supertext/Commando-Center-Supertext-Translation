@@ -112,7 +112,7 @@ export default async function InstallationPage({
             Latest report
           </h2>
           <dl className="facts">
-            <dt>Plugin</dt>
+            <dt title="The plugin name the plugin reports (plugin.name in the report protocol, plugin in the statistics API)">Plugin / slug</dt>
             <dd>
               <a className="link" href={repoUrl(i.plugin)} target="_blank" rel="noopener">
                 {i.plugin}
